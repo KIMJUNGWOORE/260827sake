@@ -1,0 +1,870 @@
+/* =========================================================
+           사케 가이드 마스터 템플릿 (Agent 1 산출물)
+           - 와인 가이드 HTML의 카드/모달 구조를 계승하되,
+             색상/지표/기술프로필을 사케 도메인에 맞게 전면 개편.
+           - pipeline/lib/render.js 가 이 파일의 각 컴포넌트를
+             그대로 문자열 조립 방식으로 재사용한다.
+        ========================================================= */
+        :root {
+            --sake-primary: #1c3d5a;
+            --sake-primary-dark: #0f2536;
+            --sake-secondary: #3d6b8a;
+            --sake-bg: #f6f6f5;
+            --sake-card-border: #e3e6e8;
+            --sake-soft-bg: #f5f8f9;
+            --sake-soft-border: #e6edf0;
+            --sake-text: #2c2c2c;
+            --sake-text-soft: #443d3e;
+            --sake-muted: #7c8a90;
+            --sake-hair: #eef2f3;
+        }
+        * {
+            word-break: keep-all;
+            overflow-wrap: break-word;
+        }
+        body {
+            font-family: 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+            background-color: var(--sake-bg);
+            color: var(--sake-text);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 520px;
+            background-color: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(28, 61, 90, 0.08);
+            overflow: hidden;
+            padding: 30px 24px;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 1px solid #dfe6e9;
+            padding-bottom: 22px;
+            margin-bottom: 24px;
+        }
+        .badge {
+            color: var(--sake-primary);
+            border: 1px solid var(--sake-primary);
+            padding: 3px 12px;
+            border-radius: 2px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            display: inline-block;
+            margin-bottom: 12px;
+            background-color: #f8fafb;
+        }
+        .badge-author {
+            font-size: 9px;
+            font-weight: 400;
+            margin-left: 4px;
+            color: var(--sake-muted);
+        }
+        .title {
+            font-size: 24px;
+            color: var(--sake-primary-dark);
+            margin: 0;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            text-wrap: balance;
+        }
+
+        /* 모임 정보 박스 */
+        .info-box {
+            background-color: var(--sake-soft-bg);
+            border-left: 3px solid var(--sake-primary);
+            padding: 14px 18px;
+            margin-bottom: 32px;
+            border-radius: 0 4px 4px 0;
+        }
+        .info-item {
+            font-size: 14px;
+            margin: 0;
+            line-height: 1.7;
+            color: #4a4a4a;
+        }
+        .info-icon {
+            color: var(--sake-primary);
+            font-size: 10px;
+            margin-right: 6px;
+            vertical-align: middle;
+        }
+
+        .section-title {
+            font-size: 17px;
+            color: var(--sake-primary-dark);
+            border-bottom: 1px solid var(--sake-primary);
+            padding-bottom: 8px;
+            margin-top: 36px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .sake-card {
+            background: #ffffff;
+            border: 1px solid var(--sake-card-border);
+            border-radius: 6px;
+            padding: 24px;
+            margin-bottom: 0;
+        }
+
+        .sake-divider {
+            border: 0;
+            border-bottom: 2px solid var(--sake-primary);
+            opacity: 0.2;
+            margin: 36px 0;
+        }
+
+        .sake-img-container {
+            width: 100%;
+            height: 240px;
+            overflow: hidden;
+            border-radius: 6px;
+            margin-bottom: 18px;
+            background-color: #f8fafb;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #eef2f3;
+        }
+        .sake-img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        .sake-epigram {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--sake-primary);
+            background-color: #fafcfd;
+            border: 1px solid #eaf0f2;
+            padding: 10px 14px;
+            border-radius: 4px;
+            margin-bottom: 16px;
+            line-height: 1.5;
+            text-align: center;
+            text-wrap: balance;
+        }
+        .sake-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2c2c2c;
+            margin-bottom: 4px;
+            line-height: 1.4;
+            text-wrap: balance;
+        }
+        .sake-sub {
+            font-size: 13px;
+            color: var(--sake-muted);
+            margin-bottom: 14px;
+            line-height: 1.4;
+            font-style: italic;
+        }
+
+        /* 핸들링 가이드 바 */
+        .handling-bar {
+            background-color: #f8fbfc;
+            border: 1px dashed var(--sake-primary);
+            padding: 10px 14px;
+            border-radius: 4px;
+            font-size: 12.5px;
+            color: var(--sake-text-soft);
+            margin-bottom: 18px;
+            line-height: 1.6;
+        }
+        .handling-label {
+            font-weight: 700;
+            color: var(--sake-primary);
+            margin-right: 4px;
+        }
+
+        /* 테크니컬 프로필 테이블 */
+        .tech-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+        .tech-table td {
+            padding: 10px 10px;
+            border-bottom: 1px solid var(--sake-hair);
+            vertical-align: top;
+        }
+        .tech-label {
+            color: var(--sake-muted);
+            width: 32%;
+            font-weight: 600;
+        }
+        .tech-val {
+            color: #332d2e;
+            font-weight: 500;
+        }
+
+        /* 정미보합 게이지 (낮을수록 고급 정미) */
+        .polish-gauge {
+            margin-top: 8px;
+        }
+        .polish-track {
+            background-color: var(--sake-hair);
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .polish-fill {
+            background-color: var(--sake-secondary);
+            height: 100%;
+            border-radius: 4px;
+        }
+        .polish-caption {
+            font-size: 11px;
+            color: var(--sake-muted);
+            margin-top: 4px;
+        }
+
+        /* 입수 난이도 막대 그래프 */
+        .diff-bar-container {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 6px;
+        }
+        .diff-step {
+            flex: 1;
+            height: 6px;
+            background-color: var(--sake-hair);
+            border-radius: 2px;
+        }
+        .diff-step.active {
+            background-color: var(--sake-secondary);
+        }
+
+        .diff-annotation {
+            font-size: 11px;
+            color: var(--sake-muted);
+            margin-bottom: 20px;
+            padding: 12px;
+            line-height: 1.7;
+            background-color: #fbfcfd;
+            border: 1px solid var(--sake-hair);
+            border-radius: 4px;
+        }
+        .diff-annotation span {
+            font-weight: 700;
+            color: var(--sake-primary);
+            display: inline-block;
+            width: 48px;
+        }
+
+        /* 일본주도(SMV)·산도 2지표 그래프 (6대 지표에서 단순화) */
+        .indicator-box {
+            background: #fbfdfe;
+            border: 1px solid var(--sake-hair);
+            padding: 16px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        .indicator-row {
+            margin-bottom: 18px;
+        }
+        .indicator-row:last-child {
+            margin-bottom: 0;
+        }
+        .indicator-head {
+            font-size: 12px;
+            font-weight: 600;
+            color: #5c6266;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+        .indicator-value {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--sake-primary);
+        }
+        .indicator-sub {
+            font-size: 10.5px;
+            color: var(--sake-muted);
+            margin-top: 5px;
+            line-height: 1.5;
+        }
+        .indicator-note {
+            font-size: 10.5px;
+            color: var(--sake-muted);
+            margin-top: 14px;
+            padding-top: 10px;
+            border-top: 1px dashed var(--sake-hair);
+            line-height: 1.55;
+            font-style: italic;
+        }
+        /* 일본주도 축(甘口 ◀ ▶ 辛口) */
+        .smv-scale {
+            position: relative;
+            height: 14px;
+            margin: 2px 0;
+        }
+        .smv-track {
+            position: absolute;
+            top: 6px;
+            left: 0;
+            right: 0;
+            height: 4px;
+            border-radius: 2px;
+            background: linear-gradient(to right, #c9a13f, var(--sake-hair), var(--sake-primary));
+        }
+        .smv-zero {
+            position: absolute;
+            top: 2px;
+            left: 50%;
+            width: 1px;
+            height: 12px;
+            background: var(--sake-muted);
+            transform: translateX(-50%);
+        }
+        .smv-marker {
+            position: absolute;
+            top: 1px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--sake-primary);
+            border: 2px solid #ffffff;
+            box-shadow: 0 0 0 1px var(--sake-primary);
+            transform: translateX(-50%);
+        }
+        .smv-ends {
+            display: flex;
+            justify-content: space-between;
+            font-size: 9.5px;
+            color: var(--sake-muted);
+            font-weight: 600;
+            margin-top: 4px;
+        }
+        .bar-bg {
+            background: var(--sake-hair);
+            height: 6px;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .bar-fill {
+            background: var(--sake-secondary);
+            height: 100%;
+            border-radius: 3px;
+        }
+
+        /* 스토리텔링 영역 */
+        .story-box {
+            font-size: 13.5px;
+            line-height: 1.7;
+            color: var(--sake-text-soft);
+            background: #fbfdfe;
+            padding: 16px;
+            border-radius: 4px;
+            border: 1px solid #e8eef0;
+            margin-bottom: 14px;
+        }
+        .story-title {
+            font-weight: 700;
+            color: var(--sake-primary);
+            margin-top: 18px;
+            margin-bottom: 8px;
+        }
+        .story-title:first-child {
+            margin-top: 0;
+        }
+        .story-box b {
+            color: #2c2c2c;
+            background-color: #eef5f8;
+            padding: 0 2px;
+        }
+
+        /* 용어 해설 주석 영역 */
+        .annotation-box {
+            background-color: #fbfcfd;
+            border: 1px solid var(--sake-hair);
+            padding: 14px;
+            border-radius: 4px;
+            font-size: 11.5px;
+            line-height: 1.65;
+            color: var(--sake-muted);
+        }
+        .anno-item {
+            margin-bottom: 8px;
+            text-align: justify;
+        }
+        .anno-item:last-child {
+            margin-bottom: 0;
+        }
+        .anno-term {
+            font-weight: 700;
+            color: var(--sake-primary);
+        }
+
+        /* 압축형 핵심 요약 박스 */
+        .summary-box {
+            font-size: 14px;
+            line-height: 1.8;
+            color: #332d2e;
+            background: #fafcfd;
+            padding: 18px 16px;
+            border-radius: 6px;
+            border: 1px solid var(--sake-primary);
+            text-align: center;
+            font-weight: 500;
+            text-wrap: balance;
+        }
+        .sake-keyword {
+            font-weight: 700;
+            color: var(--sake-primary);
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 12px;
+            color: var(--sake-muted);
+            margin-top: 45px;
+            border-top: 1px solid #e3e6e8;
+            padding-top: 20px;
+            letter-spacing: 0.5px;
+        }
+
+        /* -----------------------------------------
+           사케 심화 학습(Deep Study) 컴포넌트 CSS
+        ----------------------------------------- */
+        .study-page {
+            display: none;
+        }
+
+        /* 상단 '사케 기본 상식' 진입 버튼 */
+        .btn-basics {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 16px;
+            background-color: #fafcfd;
+            color: var(--sake-primary);
+            border: 1px solid var(--sake-primary);
+            padding: 9px 18px;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+        .btn-basics:hover {
+            background-color: var(--sake-primary);
+            color: #ffffff;
+        }
+        .basics-icon {
+            font-size: 14px;
+        }
+
+        /* 기본 상식 페이지의 개별 주제 블록 */
+        .basics-topic {
+            margin-bottom: 30px;
+            padding-bottom: 26px;
+            border-bottom: 1px dashed #dfe6e9;
+        }
+        .basics-topic:last-of-type {
+            border-bottom: none;
+        }
+        .basics-topic-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--sake-primary-dark);
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .basics-topic-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--sake-primary);
+            color: #ffffff;
+            font-size: 12px;
+            flex-shrink: 0;
+        }
+
+        .btn-study {
+            display: inline-block;
+            background-color: var(--sake-primary);
+            color: #ffffff;
+            border: none;
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: 600;
+            border-radius: 4px;
+            margin-left: 8px;
+            cursor: pointer;
+            vertical-align: middle;
+            transition: background-color 0.2s;
+        }
+        .btn-study:hover {
+            background-color: var(--sake-primary-dark);
+        }
+        .btn-back {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background-color: #fafcfd;
+            color: var(--sake-primary);
+            border: 1px solid var(--sake-primary);
+            padding: 14px;
+            font-size: 14px;
+            font-weight: 700;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 35px;
+            box-sizing: border-box;
+            transition: all 0.2s;
+        }
+        .btn-back:hover {
+            background-color: var(--sake-primary);
+            color: #ffffff;
+        }
+
+        .study-header-title {
+            font-size: 22px;
+            color: var(--sake-primary-dark);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+        .study-header-subtitle {
+            font-size: 13px;
+            color: var(--sake-muted);
+            margin-bottom: 24px;
+            font-style: italic;
+            border-bottom: 1px solid #dfe6e9;
+            padding-bottom: 16px;
+        }
+        .study-section-title {
+            font-size: 15px;
+            color: var(--sake-primary);
+            font-weight: 700;
+            margin-top: 28px;
+            margin-bottom: 12px;
+            padding-left: 8px;
+            border-left: 3px solid var(--sake-primary);
+        }
+        .study-text {
+            font-size: 13.5px;
+            line-height: 1.75;
+            color: var(--sake-text-soft);
+            margin-bottom: 16px;
+            text-align: justify;
+        }
+        .study-text b {
+            color: #2c2c2c;
+            background-color: #eef5f8;
+            padding: 0 2px;
+        }
+
+        .study-summary-text {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #332d2e;
+            background: #fafcfd;
+            border: 1px solid var(--sake-primary);
+            padding: 12px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+            text-align: justify;
+        }
+
+        /* 매트릭스 비교 테이블 */
+        .matrix-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            margin: 16px 0;
+            border: 1px solid #e6edf0;
+        }
+        .matrix-table th {
+            background-color: #fafcfd;
+            color: var(--sake-primary);
+            font-weight: 700;
+            padding: 10px 4px;
+            border: 1px solid #e6edf0;
+        }
+        .matrix-table td {
+            padding: 10px 4px;
+            border: 1px solid #e6edf0;
+            text-align: center;
+            color: var(--sake-text-soft);
+        }
+        .chip {
+            display: inline-block;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 10px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+        .chip.gold { background-color: #b08d3f; }
+        .chip.silver { background-color: var(--sake-secondary); }
+        .chip.navy { background-color: var(--sake-primary-dark); }
+        .chip.green { background-color: #10917d; }
+
+        /* 공정 비교 플로우차트 */
+        .flowchart-container {
+            display: flex;
+            gap: 12px;
+            margin: 18px 0;
+        }
+        .flow-col {
+            flex: 1;
+            background: #fbfdfe;
+            border: 1px solid #e6edf0;
+            padding: 12px;
+            border-radius: 6px;
+        }
+        .flow-col-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--sake-primary);
+            text-align: center;
+            margin-bottom: 10px;
+            border-bottom: 1px dashed #e6edf0;
+            padding-bottom: 6px;
+        }
+        .flow-step {
+            font-size: 11px;
+            color: var(--sake-text-soft);
+            background: #ffffff;
+            border: 1px solid var(--sake-hair);
+            padding: 6px;
+            border-radius: 4px;
+            text-align: center;
+            margin-bottom: 6px;
+        }
+        .flow-step.highlight {
+            background: #eef5f8;
+            border-color: var(--sake-primary);
+            font-weight: 700;
+        }
+        .flow-arrow {
+            text-align: center;
+            font-size: 10px;
+            color: var(--sake-muted);
+            margin-bottom: 6px;
+        }
+
+        /* 양조법 비포/애프터(듀오) 비교 블록 */
+        .duo-flow {
+            display: flex;
+            align-items: stretch;
+            gap: 10px;
+            margin: 16px 0;
+        }
+        .duo-box {
+            flex: 1;
+            background: #fbfdfe;
+            border: 1px solid #e6edf0;
+            border-radius: 6px;
+            padding: 12px;
+            text-align: center;
+        }
+        .duo-box.before { border-left: 4px solid var(--sake-muted); }
+        .duo-box.after { border-left: 4px solid var(--sake-secondary); background: #fafcfd; }
+        .duo-title { font-size: 12px; font-weight: 700; margin-bottom: 6px; color: #5c6266; }
+        .duo-box.after .duo-title { color: var(--sake-primary); }
+        .duo-badge { display: inline-block; padding: 2px 6px; font-size: 10px; font-weight: 700; border-radius: 3px; margin-bottom: 6px; }
+        .duo-box.before .duo-badge { background: #e5e9ea; color: #4b5563; }
+        .duo-box.after .duo-badge { background: #eef5f8; color: var(--sake-primary); }
+        .duo-desc { font-size: 11.5px; line-height: 1.5; color: var(--sake-text-soft); text-align: left; }
+        .duo-arrow-cell { display: flex; align-items: center; color: var(--sake-primary); font-size: 12px; font-weight: 700; }
+
+        /* 수치 막대 비교 차트 (정미보합/지표 비교 등 범용) */
+        .barcompare-chart {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            background: #fbfdfe;
+            border: 1px solid #e6edf0;
+            border-radius: 6px;
+            padding: 24px 14px 12px 14px;
+            margin: 16px 0;
+            height: 130px;
+        }
+        .bc-bar-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 30%;
+        }
+        .bc-bar {
+            width: 100%;
+            border-radius: 4px 4px 0 0;
+            text-align: center;
+            font-size: 10px;
+            font-weight: 700;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .bc-label {
+            font-size: 11px;
+            font-weight: 600;
+            color: #5c6266;
+            margin-top: 6px;
+            text-align: center;
+        }
+
+        /* 테이스팅 스타일 사분면 좌표평면 그래프 */
+        .quadrant-chart {
+            background: #fbfdfe;
+            border: 1px solid #e6edf0;
+            border-radius: 6px;
+            padding: 14px;
+            margin: 16px 0;
+        }
+        .quad-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--sake-primary);
+            text-align: center;
+            margin-bottom: 22px;
+        }
+        .quad-wrapper {
+            position: relative;
+            margin: 10px 24px 20px 24px;
+        }
+        .quad-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            border: 1px solid var(--sake-muted);
+            height: 100px;
+            position: relative;
+        }
+        .quad-axis-y {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: var(--sake-muted);
+        }
+        .quad-axis-x {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--sake-muted);
+        }
+        .quad-label-top { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); font-size: 9px; color: #5c6266; font-weight: 600; white-space: nowrap; }
+        .quad-label-bottom { position: absolute; bottom: -16px; left: 50%; transform: translateX(-50%); font-size: 9px; color: #5c6266; font-weight: 600; white-space: nowrap; }
+        .quad-label-left { position: absolute; left: -26px; top: 50%; transform: translateY(-50%); font-size: 9px; color: #5c6266; font-weight: 600; white-space: nowrap; }
+        .quad-label-right { position: absolute; right: -26px; top: 50%; transform: translateY(-50%); font-size: 9px; color: #5c6266; font-weight: 600; white-space: nowrap; }
+        .quad-point {
+            position: absolute;
+            padding: 2px 4px;
+            border-radius: 3px;
+            font-size: 9px;
+            font-weight: 700;
+            color: #ffffff;
+            transform: translate(-50%, -50%);
+            white-space: nowrap;
+        }
+        .point-a { background: var(--sake-muted); }
+        .point-b { background: var(--sake-secondary); }
+
+        /* 세부 매핑 텍스트 목록 구조 */
+        .coord-box {
+            background: #fbfdfe;
+            border: 1px solid #e6edf0;
+            padding: 14px;
+            border-radius: 6px;
+            margin: 16px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .coord-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--sake-hair);
+            padding-bottom: 8px;
+            font-size: 12.5px;
+        }
+        .coord-row:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+        .coord-label {
+            font-weight: 700;
+            color: var(--sake-primary);
+            width: 90px;
+            flex-shrink: 0;
+        }
+        .coord-val {
+            flex: 1;
+            color: var(--sake-text-soft);
+            font-size: 12px;
+            padding-left: 10px;
+            border-left: 2px solid var(--sake-hair);
+        }
+
+        /* 타임라인 컴포넌트 */
+        .timeline-box {
+            position: relative;
+            padding-left: 20px;
+            margin: 18px 0 18px 8px;
+            border-left: 2px dashed var(--sake-primary);
+        }
+        .timeline-node {
+            position: relative;
+            margin-bottom: 18px;
+        }
+        .timeline-node:last-child {
+            margin-bottom: 0;
+        }
+        .timeline-node::before {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 4px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--sake-primary);
+            border: 2px solid #ffffff;
+        }
+        .timeline-node-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #2c2c2c;
+            margin-bottom: 4px;
+        }
+        .timeline-node-desc {
+            font-size: 12px;
+            color: #5c6266;
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        /* 한자 표기어에 붙는 한국어 발음 워터마크 (ruby) */
+        ruby {
+            ruby-align: center;
+        }
+        rt {
+            color: var(--sake-muted);
+            opacity: 0.55;
+            font-size: 9px;
+            font-weight: 400;
+            letter-spacing: 0;
+        }
